@@ -1,0 +1,11 @@
+2025-08-05 05:59:00,289 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-08-05 05:59:00,290 - Parsed intent: {'action': 'list_files', 'params': {'path': 'C:/Users'}, 'confidence': 1.0}
+2025-08-05 05:59:07,708 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-08-05 05:59:07,709 - Parsed intent: {'action': 'list_files', 'params': {'path': 'C:/Users/Public/Desktop'}, 'confidence': 0.87}
+2025-08-05 05:59:38,129 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-08-05 05:59:38,130 - Parsed intent: {'action': 'system_info', 'params': {}, 'confidence': 1.0}
+2025-08-05 06:00:00,692 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-08-05 06:00:00,693 - Parsed intent: {'action': 'list_files', 'params': {'path': 'C:/Windows'}, 'confidence': 1.0}
+2025-08-05 06:00:00,693 - Access denied to C:/Windows
+2025-08-05 06:02:09,932 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-08-05 06:02:09,933 - Parsed intent: {'action': 'list_files', 'params': {'path': 'C:/Users'}, 'confidence': 1.0}
