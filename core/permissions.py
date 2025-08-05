@@ -1,16 +1,44 @@
-import logging
+"""
+permissions.py — Phase 1 ACL checking & structured logging
+Ensures correct path normalization even with Windows drive/case variations.
+"""
 
-class Permissions:
-    def __init__(self, config):
-        self.allowed_paths = config["allowed_paths"]
-        self.denied_paths = config["denied_paths"]
-        self.allowed_apps = config["allowed_apps"]
+import os
+from pathlib import Path
+from datetime import datetime
 
-    def check_path(self, path):
-        if any(path.startswith(dp) for dp in self.denied_paths):
-            logging.warning(f"Access denied to {path}")
+LOG_FILE = Path(__file__).parent.parent / "assistant.log"
+
+def _log_acl(path: str, allowed: bool):
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] ACL: path=\"{path}\" allowed={allowed}\n")
+
+def _normalize(path: str) -> str:
+    try:
+        p = Path(path).resolve(strict=False)
+    except Exception:
+        p = Path(path).absolute()
+    return os.path.normcase(os.path.normpath(str(p)))
+
+def check_path_allowed(path: str, config: dict) -> bool:
+    if not isinstance(path, str) or not path:
+        _log_acl(path, False)
+        return False
+
+    target = _normalize(path)
+    acl = config.get("acl", {})
+    allows = acl.get("allow_paths", [])
+    denies = acl.get("deny_paths", [])
+
+    for d in denies:
+        if os.path.commonpath([target, _normalize(d)]) == _normalize(d):
+            _log_acl(path, False)
             return False
-        return any(path.startswith(ap) for ap in self.allowed_paths)
 
-    def check_app(self, app):
-        return app in self.allowed_apps
+    for a in allows:
+        if os.path.commonpath([target, _normalize(a)]) == _normalize(a):
+            _log_acl(path, True)
+            return True
+
+    _log_acl(path, False)
+    return False

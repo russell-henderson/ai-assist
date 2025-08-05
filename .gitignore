@@ -1,0 +1,48 @@
+
+---
+
+## 🧹 .gitignore
+
+```gitignore
+# Python generated / bytecode files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Logs and databases
+*.log
+assistant.log
+*.sqlite3
+*.db
+
+# Tests / coverage
+.pytest_cache/
+coverage.xml
+*.cover
+*.pycoverage
+htmlcov/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# VSCode / editors
+.vscode/
+.idea/
+*.sublime-*
+Thumbnails.db
+.DS_Store
+
+# Misc
+*.manifest
+*.spec
+*.so

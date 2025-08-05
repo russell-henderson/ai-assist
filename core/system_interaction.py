@@ -1,27 +1,68 @@
+"""
+system_interaction.py
+Phase 1 — System Interaction Layer
+Basic file listing, application launch, and system info retrieval.
+"""
+
 import os
+import platform
 import subprocess
-import psutil
-import logging
+from pathlib import Path
 
-class SystemInteraction:
-    def list_files(self, path: str):
-        try:
-            return {"files": os.listdir(path)}
-        except Exception as e:
-            logging.error(f"Error listing files: {e}")
-            return {"error": str(e)}
 
-    def launch_app(self, app_name: str):
-        try:
-            subprocess.Popen(app_name)
-            return {"status": f"Launched {app_name}"}
-        except Exception as e:
-            logging.error(f"Error launching app: {e}")
-            return {"error": str(e)}
+def list_files(path: str):
+    """
+    Lists files in a given directory.
+    Returns a list of file names (not full paths).
+    """
+    try:
+        p = Path(path)
+        if not p.exists() or not p.is_dir():
+            return []
+        return [f.name for f in p.iterdir() if f.is_file()]
+    except Exception:
+        return []
 
-    def system_info(self):
-        return {
-            "cpu_percent": psutil.cpu_percent(),
-            "memory_percent": psutil.virtual_memory().percent,
-            "uptime_seconds": int(psutil.boot_time())
-        }
+
+def open_app(app_name: str):
+    """
+    Opens an application by name.
+    """
+    try:
+        if os.name == "nt":
+            subprocess.Popen(["start", app_name], shell=True)
+        elif os.name == "posix":
+            subprocess.Popen([app_name])
+        return True
+    except Exception:
+        return False
+
+
+def move_file(filename: str, destination_path: str):
+    """
+    Moves a file to a destination directory.
+    """
+    try:
+        src = Path(filename)
+        dest_dir = Path(destination_path)
+        if not src.exists() or not dest_dir.exists():
+            return False
+        dest = dest_dir / src.name
+        src.replace(dest)
+        return True
+    except Exception:
+        return False
+
+
+def get_system_info():
+    """
+    Returns a dict with basic system information.
+    """
+    return {
+        "system": platform.system(),
+        "node": platform.node(),
+        "release": platform.release(),
+        "version": platform.version(),
+        "machine": platform.machine(),
+        "processor": platform.processor()
+    }

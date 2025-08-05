@@ -9,3 +9,41 @@
 2025-08-05 06:00:00,693 - Access denied to C:/Windows
 2025-08-05 06:02:09,932 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
 2025-08-05 06:02:09,933 - Parsed intent: {'action': 'list_files', 'params': {'path': 'C:/Users'}, 'confidence': 1.0}
+2025-08-05 10:03:09,783 - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-08-05 10:03:09,784 - Parsed intent: {'steps': [{'action': 'launch_app', 'params': {'app': 'pytest.exe'}, 'confidence': 0.9}]}
+[2025-08-05 10:22:31] PARSE: "list files in C:/Users/Public" -> {'intent': 'list_files', 'path': 'c:/users/public'}
+[2025-08-05 10:22:32] PARSE: "open notepad" -> {'intent': 'open_app', 'app': 'notepad'}
+[2025-08-05 10:22:32] PARSE: "move example.txt to Documents" -> {'intent': 'move_file', 'filename': 'example.txt', 'path': 'documents'}
+[2025-08-05 10:22:32] PARSE: "what's my system info" -> {'intent': 'system_info'}
+[2025-08-05 10:22:32] PARSE: "open notepad and then list files in Documents" -> {'steps': [{'intent': 'open_app', 'app': 'notepad'}, {'intent': 'list_files', 'path': 'documents'}]}
+[2025-08-05 10:22:32] PARSE: "check system info then list files in C:/" -> {'steps': [{'intent': 'system_info'}, {'intent': 'list_files', 'path': 'c:/'}]}
+[2025-08-05 10:22:32] ACL: path="C:/Users/Public" allowed=False
+[2025-08-05 10:22:32] ACL: path="C:/Windows/System32" allowed=False
+[2025-08-05 10:22:32] PARSE: "list files in C:/Users/Public" -> {'intent': 'list_files', 'path': 'c:/users/public'}
+[2025-08-05 10:22:32] ACL: path="c:/users/public" allowed=False
+[2025-08-05 10:22:32] PARSE: "list files in C:/Windows/System32" -> {'intent': 'list_files', 'path': 'c:/windows/system32'}
+[2025-08-05 10:22:32] ACL: path="c:/windows/system32" allowed=False
+[2025‑08-05 10:24:12] PARSE: "list files in C:/Users/Public" → {'intent': 'list_files', 'path': 'c:/users/public'}
+[2025‑08-05 10:24:12] PARSE: "open notepad" → {'intent': 'open_app', 'app': 'notepad'}
+[2025‑08-05 10:24:12] PARSE: "move example.txt to Documents" → {'intent': 'move_file', 'filename': 'example.txt', 'path': 'documents'}
+[2025‑08-05 10:24:12] PARSE: "what's my system info" → {'intent': 'system_info'}
+[2025‑08-05 10:24:12] PARSE: "open notepad and then list files in Documents" → {'steps': [{'intent': 'open_app', 'app': 'notepad'}, {'intent': 'list_files', 'path': 'documents'}]}
+[2025‑08-05 10:24:12] PARSE: "check system info then list files in C:/" → {'steps': [{'intent': 'system_info'}, {'intent': 'list_files', 'path': 'c:/'}]}
+[2025‑08‑05 10:24:12] ACL: path="C:/Users/Public" allowed=False
+[2025‑08‑05 10:24:12] ACL: path="C:/Windows/System32" allowed=False
+[2025‑08-05 10:24:12] PARSE: "list files in C:/Users/Public" → {'intent': 'list_files', 'path': 'c:/users/public'}
+[2025‑08‑05 10:24:12] ACL: path="c:/users/public" allowed=False
+[2025‑08-05 10:24:12] PARSE: "list files in C:/Windows/System32" → {'intent': 'list_files', 'path': 'c:/windows/system32'}
+[2025‑08‑05 10:24:12] ACL: path="c:/windows/system32" allowed=False
+[2025-08-05 10:25:42] PARSE: "list files in C:/Users/Public" → {'intent': 'list_files', 'path': 'c:/users/public'}
+[2025-08-05 10:25:42] PARSE: "open notepad" → {'intent': 'open_app', 'app': 'notepad'}
+[2025-08-05 10:25:42] PARSE: "move example.txt to Documents" → {'intent': 'move_file', 'filename': 'example.txt', 'path': 'documents'}
+[2025-08-05 10:25:42] PARSE: "what's my system info" → {'intent': 'system_info'}
+[2025-08-05 10:25:42] PARSE: "open notepad and then list files in Documents" → {'steps': [{'intent': 'open_app', 'app': 'notepad'}, {'intent': 'list_files', 'path': 'documents'}]}
+[2025-08-05 10:25:42] PARSE: "check system info then list files in C:/" → {'steps': [{'intent': 'system_info'}, {'intent': 'list_files', 'path': 'c:/'}]}
+[2025-08-05 10:25:42] ACL: path="C:/Users/Public" allowed=False
+[2025-08-05 10:25:43] ACL: path="C:/Windows/System32" allowed=False
+[2025-08-05 10:25:43] PARSE: "list files in C:/Users/Public" → {'intent': 'list_files', 'path': 'c:/users/public'}
+[2025-08-05 10:25:43] ACL: path="c:/users/public" allowed=False
+[2025-08-05 10:25:43] PARSE: "list files in C:/Windows/System32" → {'intent': 'list_files', 'path': 'c:/windows/system32'}
+[2025-08-05 10:25:43] ACL: path="c:/windows/system32" allowed=False
