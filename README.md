@@ -1,99 +1,85 @@
-# AI‑Assist Desktop Assistant (Phase 1)
+# AI‑Assist Desktop Assistant (Phase 2 MVP)
 
-A non‑verbal, text‑based desktop AI assistant built on Ollama-based local LLM (`mistral:7b`), focused on secure core functionality with modular architecture.
+A privacy-first, local AI desktop assistant powered by Ollama. It features a modern PyQt6 graphical interface, natural language intent parsing, path-based permission controls, and newly added web capabilities.
 
 ---
 
 ## 🚀 Project Overview
 
-**AI‑Assist** is a fully local, privacy‑first desktop AI assistant that lets users interact with their system using natural language commands via text input. It supports file system navigation, application launching, and path-based permission controls—all with structured logging.
+**AI‑Assist** lets users interact with their system using natural language commands. Everything runs locally by default (via Ollama) ensuring privacy and speed. It supports:
+- File system navigation and application launching
+- Path-based Access Control Lists (ACL)
+- **New!** Intelligent Web Search (via DuckDuckGo)
+- **New!** Webpage Summarization
 
 ---
 
-## 🧩 Phase 1 Features
+## 🧩 Features
+
+- **Modern PyQt6 GUI**
+  A sleek, dark-themed command palette with real-time output logging and dynamic model selection.
+
+- **Intelligent Web Search & Summarization**
+  Issue commands like "search the web for X" or "summarize https://..." to get live information. Large webpages are intelligently truncated to keep smaller local models fast and responsive.
 
 - **NLP Command Parsing**  
-  Parses natural text into structured `intent` and parameters (e.g. `"list_files"`, `"move_file"`, `"system_info"`). Supports multi‑step commands.
+  Parses natural text into structured JSON intents. Includes a regex-based fallback if Ollama is unavailable so the app never crashes.
 
 - **ACL-based Path Permissions**  
   Uses an ACL defined in `config.json` to enforce allow/deny controls at the path level, with robust normalization and logging.
 
-- **Structured Logging**  
-  All parsing actions and permission checks are recorded to `assistant.log` with timestamps for traceability.
+---
 
-- **System Interaction Layer**  
-  Includes basic file and application actions (e.g. `list_files`, `open_app`, `move_file`, `get_system_info`).
+## 🛠️ Installation & Setup
+
+1. **Clone repository**
+2. **Create Python virtual environment**
+   ```bash
+   python -m venv venv
+   .\venv\Scripts\activate
+   ```
+3. **Install Dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Configuration**
+   Copy `config.example.json` to `config.json` and configure your paths and model. `config.json` is ignored by Git to protect sensitive system paths.
+5. **Start Ollama**
+   Ensure your Ollama server is running locally (e.g. `ollama serve`).
+6. **Run the App**
+   ```bash
+   python main.py
+   ```
 
 ---
 
-## 🧪 Running Automated Tests
+## 🧠 Example Commands
 
-This project uses `pytest` for automated testing of Phase 1 functionality:
+| Command | Description |
+|---|---|
+| `list files in C:/Users/Public` | Lists files in that folder |
+| `open notepad` | Launches Notepad on Windows |
+| `what's my system info` | Shows basic system info |
+| `search the web for latest space news` | Retrieves top web search results |
+| `summarize https://example.com` | Extracts and summarizes the webpage |
 
+---
+
+## 🧪 Automated Tests
+
+This project uses `pytest` for automated testing.
 ```bash
 pytest -v
+```
+
 Tests verify:
+- Intent recognition and multi‑command parsing
+- ACL enforcement
+- Graceful handling of malformed NLP output
+- End-to-end command flows
 
-Intent recognition
+---
 
-Multi‑command parsing
+## 🧱 Licensing
 
-ACL enforcement
-
-Graceful handling of malformed NLP output
-
-End-to-end command flow through parser → ACL → execution
-
-🛠️ Installation & Setup
-Clone repository
-
-Create Python virtual environment and install dependencies (if any)
-
-Ensure config.json exists and includes allow_paths and deny_paths
-
-Start the Ollama model server with mistral:7b
-
-Run:
-
-bash
-Copy
-Edit
-python main.py
-Issue commands via CLI interface.
-
-🧠 Example Commands
-Command	Description
-list files in C:/Users/Public	Lists files in that folder
-open notepad	Launches Notepad on Windows
-move notes.txt to Documents	Moves the file to Documents
-check system info	Shows basic system info
-open Notepad and then list files ...	Multi-step command parsing
-
-📁 Project Structure
-lua
-Copy
-Edit
-ai‑assist/
-├── core/
-│   ├─ nlp_parser.py
-│   ├─ permissions.py
-│   └─ system_interaction.py
-├── cmd_palette.py
-├── main.py
-├── config.json
-├── assistant.log
-└── tests/
-    └─ test_parser.py
-📝 Contribution & Next Phase
-We’ve successfully completed Phase 1 tests and logging. Upcoming Phase 2 will bring:
-
-Vision commands (analyze_image, summarize_screenshot)
-
-Structured logging enhancements with severity levels
-
-Config validation and richer UI widgets
-
-Contributions welcome! Please open an issue or pull request.
-
-🧱 Licensing
 MIT License — see LICENSE file for details.

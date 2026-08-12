@@ -1,0 +1,8 @@
+{
+    "model": "mistral:7b",
+    "allowed_paths": ["C:/Users", "C:/Temp"],
+    "denied_paths": ["C:/Windows", "C:/Program Files"],
+    "allowed_apps": ["notepad.exe", "calc.exe"],
+    "log_file": "assistant.log",
+    "confidence_threshold": 0.7
+}

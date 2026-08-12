@@ -5,6 +5,7 @@ import requests
 from core.nlp_parser import NLPParser
 from core.system_interaction import SystemInteraction
 from core.permissions import Permissions
+from core.web_interaction import WebInteraction
 from ui.command_palette import CommandPalette
 
 # ----------------------
@@ -16,9 +17,11 @@ def check_ollama_server():
         if response.status_code == 200:
             return True
     except requests.exceptions.ConnectionError:
-        print("❌ Ollama server is not running. Start it with:\n   ollama serve")
+        print("⚠️ Ollama server is not running. Starting in fallback (regex) mode.")
+        return False
     except requests.exceptions.Timeout:
-        print("❌ Ollama server timed out. Check if it's running.")
+        print("⚠️ Ollama server timed out. Starting in fallback mode.")
+        return False
     return False
 
 def check_model_installed(model_name):
@@ -29,9 +32,9 @@ def check_model_installed(model_name):
             for tag in tags:
                 if tag.get("name") == model_name:
                     return True
-            print(f"❌ Model '{model_name}' is not installed. Pull it with:\n   ollama pull {model_name}")
+            print(f"⚠️ Model '{model_name}' is not installed. Fallback mode enabled.")
     except Exception as e:
-        print(f"❌ Error checking model availability: {e}")
+        pass
     return False
 
 # ----------------------
@@ -52,11 +55,9 @@ except FileNotFoundError:
 # ----------------------
 # Pre-flight checks
 # ----------------------
-if not check_ollama_server():
-    sys.exit(1)
-
-if not check_model_installed(config["model"]):
-    sys.exit(1)
+is_ollama_running = check_ollama_server()
+if is_ollama_running:
+    check_model_installed(config.get("model", "mistral:7b"))
 
 # ----------------------
 # Initialize modules
@@ -64,10 +65,10 @@ if not check_model_installed(config["model"]):
 parser = NLPParser(config)
 system = SystemInteraction()
 permissions = Permissions(config)
-ui = CommandPalette()
+web = WebInteraction(config)
 
 # ----------------------
-# Main loop
+# Main loop / Dispatcher
 # ----------------------
 def dispatcher(steps):
     results = []
@@ -82,7 +83,7 @@ def dispatcher(steps):
             else:
                 results.append({"error": "Access denied"})
 
-        elif action == "launch_app":
+        elif action == "open_app":
             app = params.get("app", "")
             if permissions.check_app(app):
                 results.append(system.launch_app(app))
@@ -91,9 +92,26 @@ def dispatcher(steps):
 
         elif action == "system_info":
             results.append(system.system_info())
+            
+        elif action == "web_search":
+            query = params.get("query", "")
+            if query:
+                results.append(web.search_web(query))
+            else:
+                results.append({"error": "No search query provided."})
+                
+        elif action == "summarize_webpage":
+            url = params.get("url", "")
+            if url:
+                results.append(web.summarize_webpage(url))
+            else:
+                results.append({"error": "No URL provided."})
 
         elif action == "clarify":
             results.append({"message": "Please clarify your request."})
+            
+        elif action is None:
+            results.append({"error": "I didn't understand that command. Please try again."})
 
         else:
             results.append({"error": f"Unknown command: {action}"})
@@ -101,15 +119,28 @@ def dispatcher(steps):
     return results
 
 if __name__ == "__main__":
-    print("✅ Pre-flight checks passed. Assistant is ready.")
-    try:
-        while True:
-            user_input = ui.get_input()
-            if user_input.lower() in ["exit", "quit"]:
-                print("👋 Exiting assistant...")
-                break
-            steps = parser.parse_command(user_input)
+    print("✅ Pre-flight checks passed. Starting GUI...")
+    from PyQt6.QtWidgets import QApplication
+    
+    app = QApplication(sys.argv)
+    ui = CommandPalette(config)
+    
+    def on_command_submitted(user_input):
+        try:
+            parsed = parser.parse_command(user_input)
+            steps = parsed.get("steps", [])
+            if not steps and "action" in parsed:
+                steps = [parsed]
+            
+            if not steps:
+                ui.display_output({"error": "Failed to parse command."})
+                return
+                
             result = dispatcher(steps)
             ui.display_output(result)
-    except KeyboardInterrupt:
-        print("\n👋 Exiting assistant (Ctrl+C pressed)...")
+        except Exception as e:
+            ui.display_output({"error": str(e)})
+            
+    ui.command_submitted.connect(on_command_submitted)
+    ui.show()
+    sys.exit(app.exec())
